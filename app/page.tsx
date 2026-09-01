@@ -25,6 +25,7 @@ import {
   HistoryIcon,
   BriefcaseIcon,
   CameraIcon,
+  ArrowLeftIcon,
 } from "@/components/icons";
 import type { MetaEvent, Turn } from "@/lib/types";
 
@@ -57,6 +58,7 @@ export default function Home() {
   const threadRef = useRef<Exchange[]>([]);
   const busy = phase === "searching" || phase === "streaming";
   const inThread = thread.length > 0;
+  const inSubView = inThread || mode === "case";
 
   useEffect(() => {
     try {
@@ -66,6 +68,33 @@ export default function Home() {
     }
     setHistory(loadHistory());
   }, []);
+
+  // the phone's own back gesture should return to the home screen, not
+  // leave the site: entering a thread pushes one history entry, and popping
+  // it resets the view (reset uses only stable setters and refs)
+  const modeRef = useRef(mode);
+  useEffect(() => {
+    modeRef.current = mode;
+  }, [mode]);
+
+  useEffect(() => {
+    const onPop = () => {
+      if (threadRef.current.length > 0 || modeRef.current === "case") reset();
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function markThreadEntered(wasEmpty: boolean) {
+    if (wasEmpty) {
+      try {
+        window.history.pushState({ kycThread: true }, "");
+      } catch {
+        // history API blocked; the visible back arrow still works
+      }
+    }
+  }
 
   function dismissIntro() {
     setIntroDismissed(true);
@@ -128,6 +157,7 @@ export default function Home() {
     );
 
     if (!threadIdRef.current) threadIdRef.current = crypto.randomUUID();
+    markThreadEntered(threadRef.current.length === 0 && mode !== "case");
     const imageToSend = mode === "case" ? caseImage : null;
     setCaseImage(null);
     setImageError("");
@@ -248,6 +278,7 @@ export default function Home() {
 
   function restore(item: HistoryItem) {
     if (busyRef.current) return;
+    markThreadEntered(threadRef.current.length === 0);
     const exchanges: Exchange[] = item.thread.map((ex) => ({
       question: ex.question,
       answer: ex.answer,
@@ -348,14 +379,25 @@ export default function Home() {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* mobile top bar */}
         <header className="flex items-center justify-between px-4 pb-1 pt-4 md:hidden">
-          <button
-            type="button"
-            aria-label="Open your questions"
-            onClick={() => setDrawerOpen(true)}
-            className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-muted transition hover:text-white"
-          >
-            <HistoryIcon className="h-4.5 w-4.5" />
-          </button>
+          {inSubView ? (
+            <button
+              type="button"
+              aria-label="Back to all questions"
+              onClick={reset}
+              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-foreground/90 transition hover:text-white"
+            >
+              <ArrowLeftIcon className="h-4.5 w-4.5" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              aria-label="Open your questions"
+              onClick={() => setDrawerOpen(true)}
+              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-muted transition hover:text-white"
+            >
+              <HistoryIcon className="h-4.5 w-4.5" />
+            </button>
+          )}
           <button
             type="button"
             onClick={reset}
@@ -373,13 +415,24 @@ export default function Home() {
               Know Your Contract
             </span>
           </button>
-          <Link
-            href="/about"
-            aria-label="About this tool"
-            className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-muted transition hover:text-white"
-          >
-            <InfoIcon className="h-4.5 w-4.5" />
-          </Link>
+          {inSubView ? (
+            <button
+              type="button"
+              aria-label="Open your questions"
+              onClick={() => setDrawerOpen(true)}
+              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-muted transition hover:text-white"
+            >
+              <HistoryIcon className="h-4.5 w-4.5" />
+            </button>
+          ) : (
+            <Link
+              href="/about"
+              aria-label="About this tool"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-muted transition hover:text-white"
+            >
+              <InfoIcon className="h-4.5 w-4.5" />
+            </Link>
+          )}
         </header>
 
         {/* scrollable content */}
@@ -434,7 +487,10 @@ export default function Home() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => setMode("case")}
+                  onClick={() => {
+                    setMode("case");
+                    markThreadEntered(true);
+                  }}
                   className="rise rise-2 mx-auto mt-7 flex w-full max-w-[640px] items-center gap-3 rounded-2xl border border-danger-line bg-danger-bg px-5 py-4 text-left transition hover:brightness-125 active:scale-[0.99]"
                 >
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-danger-fg/15 text-danger-fg">
