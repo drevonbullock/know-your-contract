@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+/* Rem.ai-style dark agent widget: near-black, soft blue atmosphere,
+   luminous status pills. One committed look — no light variant. */
+:root {
+  --background: #0a0a0c;
+  --surface: #131318;
+  --surface-2: #1a1a21;
+  --line: #26262e;
+  --foreground: #f2f2f4;
+  --muted: #8f8f9a;
+  --accent: #2f7af7;
+  --accent-strong: #4d8ef9;
+  --bubble: #141d2e;
+  --bubble-line: #263a5c;
+  --badge-bg: #12233f;
+  --badge-fg: #6aa4ff;
+  --banner-bg: #221a08;
+  --banner-fg: #fbd38d;
+  --banner-line: #8a6d1f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-bubble: var(--bubble);
+  --color-bubble-line: var(--bubble-line);
+  --color-badge-bg: var(--badge-bg);
+  --color-badge-fg: var(--badge-fg);
+  --color-banner-bg: var(--banner-bg);
+  --color-banner-fg: var(--banner-fg);
+  --color-banner-line: var(--banner-line);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(640px 420px at 50% -120px, rgba(47, 122, 247, 0.11), transparent 65%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* fine grain so the black has texture instead of dead flatness */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+}
+
+/* ---------- status pills (the glowing "working" bubbles) ---------- */
+.pill {
+  --pc: 148 163 184; /* per-pill RGB, set inline */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgb(var(--pc));
+  background: linear-gradient(
+    135deg,
+    rgba(var(--pc), 0.16),
+    rgba(var(--pc), 0.05) 70%
+  );
+  border: 1px solid rgba(var(--pc), 0.38);
+  box-shadow:
+    0 0 18px rgba(var(--pc), 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  animation: pill-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.pill-icon {
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 999px;
+  background: rgba(var(--pc), 0.22);
+}
+
+.pill-live .pill-icon {
+  animation: pill-breathe 1.4s ease-in-out infinite;
+}
+
+@keyframes pill-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+  }
+}
+
+@keyframes pill-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.86);
+    opacity: 0.7;
+  }
+}
+
+/* ---------- entrance choreography ---------- */
+.rise {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise-1 { animation-delay: 0.05s; }
+.rise-2 { animation-delay: 0.12s; }
+.rise-3 { animation-delay: 0.2s; }
+.rise-4 { animation-delay: 0.28s; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* streaming caret */
+.caret {
+  display: inline-block;
+  width: 0.5rem;
+  height: 1rem;
+  border-radius: 2px;
+  background: var(--accent);
+  vertical-align: middle;
+  margin-left: 2px;
+  animation: pill-breathe 1s ease-in-out infinite;
+}
+
+/* hide horizontal scrollbars on the chip rail */
+.rail {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- ambient background motion (light-blue aurora) ---------- */
+/* NOTE: positioned here in unlayered CSS on purpose. Tailwind v4 puts
+   utilities in @layer, and unlayered rules always win, so utility classes
+   like `fixed`/`inset-0` cannot be trusted on this element. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* wide band that visibly sweeps across the top of the page */
+.aurora {
+  position: absolute;
+  top: -200px;
+  left: -35vw;
+  width: 160vw;
+  height: 540px;
+  background: radial-gradient(
+    55% 60% at 50% 50%,
+    rgba(94, 162, 255, 0.18),
+    rgba(125, 184, 255, 0.08) 55%,
+    transparent 75%
+  );
+  filter: blur(40px);
+  animation: aurora-sweep 22s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-sweep {
+  to {
+    transform: translateX(26vw) translateY(60px);
+  }
+}
+
+.orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(60px);
+}
+
+.orb-a {
+  width: 480px;
+  height: 480px;
+  left: -140px;
+  top: 4%;
+  background: radial-gradient(circle, rgba(94, 162, 255, 0.24), transparent 72%);
+  animation: orb-drift-a 16s ease-in-out infinite alternate;
+}
+
+.orb-b {
+  width: 430px;
+  height: 430px;
+  right: -130px;
+  top: 44%;
+  background: radial-gradient(circle, rgba(125, 184, 255, 0.19), transparent 72%);
+  animation: orb-drift-b 20s ease-in-out infinite alternate;
+}
+
+.orb-c {
+  width: 360px;
+  height: 360px;
+  left: 30%;
+  bottom: -160px;
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.15), transparent 72%);
+  animation: orb-drift-c 18s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift-a {
+  to {
+    transform: translate(150px, 120px) scale(1.25);
+  }
+}
+
+@keyframes orb-drift-b {
+  to {
+    transform: translate(-160px, -110px) scale(1.18);
+  }
+}
+
+@keyframes orb-drift-c {
+  to {
+    transform: translate(120px, -80px) scale(1.2);
+  }
+}
+
+.speck {
+  position: absolute;
+  bottom: -14px;
+  border-radius: 999px;
+  animation-name: speck-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes speck-rise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(-63vh) translateX(-30px);
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(30px);
+    opacity: 0;
+  }
+}
+
+/* custom disclosure arrow for source blocks */
+details summary::-webkit-details-marker {
+  display: none;
+}
+details summary {
+  list-style: none;
+}
+details[open] .disclosure-arrow {
+  transform: rotate(90deg);
+}
+.disclosure-arrow {
+  transition: transform 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .rise,
+  .caret,
+  .pill-live .pill-icon,
+  .orb,
+  .aurora,
+  .speck {
+    animation: none;
+  }
+  .speck {
+    display: none;
+  }
+}
