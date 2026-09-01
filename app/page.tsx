@@ -303,15 +303,16 @@ export default function Home() {
     reader.readAsDataURL(f);
   }
 
-  const sidebar = (
-    <Sidebar
-      history={history}
-      activeId={activeId}
-      onNew={reset}
-      onSelect={restore}
-      onClear={handleClear}
-      onClose={drawerOpen ? () => setDrawerOpen(false) : undefined}
-    />
+  const sidebarProps = {
+    history,
+    activeId,
+    onNew: reset,
+    onSelect: restore,
+    onClear: handleClear,
+  };
+  const sidebar = <Sidebar {...sidebarProps} />;
+  const sidebarMobile = (
+    <Sidebar {...sidebarProps} onClose={() => setDrawerOpen(false)} />
   );
 
   return (
@@ -321,18 +322,28 @@ export default function Home() {
         {sidebar}
       </aside>
 
-      {/* mobile drawer */}
-      {drawerOpen && (
-        <div className="fixed inset-0 z-40 md:hidden">
-          <div
-            className="absolute inset-0 bg-black/60"
-            onClick={() => setDrawerOpen(false)}
-          />
-          <aside className="absolute inset-y-0 left-0 w-[300px] border-r border-line bg-surface shadow-2xl">
-            {sidebar}
-          </aside>
-        </div>
-      )}
+      {/* mobile drawer: always mounted, toggled with transforms, so opening
+          is instant on phones instead of paying a mount+paint cost */}
+      <div
+        className={`fixed inset-0 z-40 md:hidden ${
+          drawerOpen ? "" : "pointer-events-none"
+        }`}
+        aria-hidden={!drawerOpen}
+      >
+        <div
+          className={`absolute inset-0 bg-black/60 transition-opacity duration-200 ${
+            drawerOpen ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={() => setDrawerOpen(false)}
+        />
+        <aside
+          className={`absolute inset-y-0 left-0 w-[300px] border-r border-line bg-surface transition-transform duration-200 ease-out ${
+            drawerOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          {sidebarMobile}
+        </aside>
+      </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* mobile top bar */}
@@ -421,10 +432,25 @@ export default function Home() {
                   This AI helps you find what your contract says. Your delegate
                   helps you act on it.
                 </p>
-                <p className="rise rise-1 mx-auto mt-3 max-w-[560px] text-center text-[13px] leading-relaxed text-muted">
-                  Ask in your language: English · Español · Kreyòl Ayisyen ·
-                  العربية · 中文 · Русский and more. It answers in yours.
-                </p>
+                <button
+                  type="button"
+                  onClick={() => setMode("case")}
+                  className="rise rise-2 mx-auto mt-7 flex w-full max-w-[640px] items-center gap-3 rounded-2xl border border-danger-line bg-danger-bg px-5 py-4 text-left transition hover:brightness-125 active:scale-[0.99]"
+                >
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-danger-fg/15 text-danger-fg">
+                    <BriefcaseIcon className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-bold text-danger-fg">
+                      Got a write-up or facing discipline?
+                    </span>
+                    <span className="block text-[13px] leading-snug text-danger-fg/80">
+                      Start case prep: tell it what happened, add a photo of
+                      the paper, and see every contract rule that touches your
+                      case.
+                    </span>
+                  </span>
+                </button>
                 {!introDismissed && (
                   <AgentCard
                     className="rise rise-2 mx-auto mt-8 max-w-[640px]"
@@ -444,25 +470,6 @@ export default function Home() {
                 <div className="rise rise-4 mx-auto max-w-[780px]">
                   <QuestionChips onAsk={ask} disabled={busy} />
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setMode("case")}
-                  className="rise rise-4 mx-auto mt-7 flex w-full max-w-[640px] items-center gap-3 rounded-2xl border border-danger-line bg-danger-bg px-5 py-4 text-left transition hover:brightness-125 active:scale-[0.99]"
-                >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-danger-fg/15 text-danger-fg">
-                    <BriefcaseIcon className="h-5 w-5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-bold text-danger-fg">
-                      Got a write-up or facing discipline?
-                    </span>
-                    <span className="block text-[13px] leading-snug text-danger-fg/80">
-                      Start case prep: tell it what happened, add a photo of
-                      the paper, and see every contract rule that touches your
-                      case.
-                    </span>
-                  </span>
-                </button>
               </div>
             ) : (
               <div className="pt-1">
@@ -475,11 +482,12 @@ export default function Home() {
               </div>
             )}
           </div>
+          <Footer />
         </div>
 
-        {/* input + required footer lines */}
+        {/* pinned input; footer lives at the end of the scroll area */}
         <div className="shrink-0">
-          <div className="mx-auto w-full max-w-[760px] px-5 sm:px-8">
+          <div className="mx-auto w-full max-w-[760px] px-5 pb-4 sm:px-8">
             <form
               onSubmit={submit}
               className="rounded-[26px] border border-line bg-surface p-3 shadow-[0_18px_44px_-18px_rgba(0,0,0,0.8)]"
@@ -581,7 +589,6 @@ export default function Home() {
               </div>
             </form>
           </div>
-          <Footer />
         </div>
       </div>
     </div>

@@ -297,6 +297,17 @@ details[open] .disclosure-arrow {
   transition: transform 0.15s ease;
 }
 
+/* phones: heavy blur radii are the main GPU cost of the ambient layer and
+   make first paints (like opening the drawer) feel laggy */
+@media (max-width: 767px) {
+  .orb {
+    filter: blur(34px);
+  }
+  .aurora {
+    filter: blur(24px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pill,
   .rise,
