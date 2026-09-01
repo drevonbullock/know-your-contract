@@ -7,6 +7,25 @@ import { FileTextIcon, InfoIcon, ShieldIcon } from "@/components/icons";
 
 type Tab = "about" | "disclaimer";
 
+const ASK_TOPICS = [
+  "Pay rates and raises",
+  "Overtime",
+  "Shift differentials",
+  "Holidays",
+  "Vacation",
+  "Sick leave",
+  "Paid and unpaid leave",
+  "Seniority and layoffs",
+  "Job security",
+  "Probation",
+  "Weekend scheduling",
+  "Grievances and arbitration",
+  "Discipline and discharge",
+  "Severance",
+  "Benefit and pension funds",
+  "Union rights",
+];
+
 export default function AboutTabs() {
   const [tab, setTab] = useState<Tab>("about");
 
@@ -71,6 +90,32 @@ export default function AboutTabs() {
                 Limits: 20 questions per day. Questions are logged anonymously
                 (no names, no raw IP addresses) so the tool can improve. Your
                 question history is saved only on your own device.
+              </p>
+            </div>
+          </AgentCard>
+          <AgentCard>
+            <div className="space-y-3 text-[15px] leading-relaxed text-foreground/90">
+              <p className="font-semibold text-white">What can I ask about?</p>
+              <p className="text-[13.5px] text-muted">
+                Answers come from the printed contract booklet. The book
+                covers:
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {ASK_TOPICS.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-medium text-foreground/85"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <p className="text-[13.5px] text-muted">
+                Not in the book, so it can&apos;t answer: your personal
+                balances or pay stubs, each hospital&apos;s own internal
+                policies, health plan details (those live with the benefit
+                fund), and laws outside the contract. Your delegate or HR
+                handles those.
               </p>
             </div>
           </AgentCard>

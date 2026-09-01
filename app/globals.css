@@ -18,6 +18,9 @@
   --banner-bg: #221a08;
   --banner-fg: #fbd38d;
   --banner-line: #8a6d1f;
+  --danger-bg: #251011;
+  --danger-fg: #fca5a5;
+  --danger-line: #7f2b2b;
 }
 
 @theme inline {
@@ -36,6 +39,9 @@
   --color-banner-bg: var(--banner-bg);
   --color-banner-fg: var(--banner-fg);
   --color-banner-line: var(--banner-line);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-fg: var(--danger-fg);
+  --color-danger-line: var(--danger-line);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
 }

@@ -36,25 +36,6 @@ const REFUSAL_TEXT =
   "I couldn't find that in the contract. Ask your delegate.";
 const INTRO_KEY = "kyc_intro_dismissed";
 
-const ASK_TOPICS = [
-  "Pay rates and raises",
-  "Overtime",
-  "Shift differentials",
-  "Holidays",
-  "Vacation",
-  "Sick leave",
-  "Paid and unpaid leave",
-  "Seniority and layoffs",
-  "Job security",
-  "Probation",
-  "Weekend scheduling",
-  "Grievances and arbitration",
-  "Discipline and discharge",
-  "Severance",
-  "Benefit and pension funds",
-  "Union rights",
-];
-
 export default function Home() {
   const [phase, setPhase] = useState<Phase | "idle">("idle");
   const [thread, setThread] = useState<Exchange[]>([]);
@@ -457,58 +438,25 @@ export default function Home() {
                     </p>
                   </AgentCard>
                 )}
-                <p className="rise rise-3 mb-3 mt-9 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+                <p className="rise rise-3 mb-3 mt-9 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
                   Common questions
                 </p>
-                <div className="rise rise-4">
+                <div className="rise rise-4 mx-auto max-w-[780px]">
                   <QuestionChips onAsk={ask} disabled={busy} />
                 </div>
-                <details className="rise rise-4 mt-6 max-w-[640px] rounded-2xl border border-line bg-surface">
-                  <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 text-sm font-semibold text-foreground/90">
-                    <span aria-hidden className="disclosure-arrow text-muted">
-                      <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="m9 6 6 6-6 6" />
-                      </svg>
-                    </span>
-                    What can I ask about?
-                  </summary>
-                  <div className="space-y-3 border-t border-line px-4 py-4 text-[13.5px] leading-relaxed">
-                    <p className="text-muted">
-                      Answers come from the printed contract booklet. The book
-                      covers:
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {ASK_TOPICS.map((t) => (
-                        <span
-                          key={t}
-                          className="rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-medium text-foreground/85"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                    <p className="text-muted">
-                      Not in the book, so it can&apos;t answer: your personal
-                      balances or pay stubs, each hospital&apos;s own internal
-                      policies, health plan details (those live with the
-                      benefit fund), and laws outside the contract. Your
-                      delegate or HR handles those.
-                    </p>
-                  </div>
-                </details>
                 <button
                   type="button"
                   onClick={() => setMode("case")}
-                  className="rise rise-4 mt-6 flex w-full max-w-[640px] items-center gap-3 rounded-2xl border border-banner-line bg-banner-bg px-4 py-4 text-left transition hover:brightness-110 active:scale-[0.99]"
+                  className="rise rise-4 mx-auto mt-7 flex w-full max-w-[640px] items-center gap-3 rounded-2xl border border-danger-line bg-danger-bg px-5 py-4 text-left transition hover:brightness-125 active:scale-[0.99]"
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-banner-fg/15 text-banner-fg">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-danger-fg/15 text-danger-fg">
                     <BriefcaseIcon className="h-5 w-5" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-bold text-banner-fg">
+                    <span className="block text-sm font-bold text-danger-fg">
                       Got a write-up or facing discipline?
                     </span>
-                    <span className="block text-[13px] leading-snug text-banner-fg/80">
+                    <span className="block text-[13px] leading-snug text-danger-fg/80">
                       Start case prep: tell it what happened, add a photo of
                       the paper, and see every contract rule that touches your
                       case.
