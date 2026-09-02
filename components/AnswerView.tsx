@@ -1,11 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import type { MetaEvent } from "@/lib/types";
 import AgentCard from "@/components/AgentCard";
 import EscalationBanner from "@/components/EscalationBanner";
 import SourceBlock from "@/components/SourceBlock";
 import FeedbackButtons from "@/components/FeedbackButtons";
 import StatusPill, { type StatusKind } from "@/components/StatusPill";
+import { ShareIcon, RefreshIcon } from "@/components/icons";
 
 export type Phase = "searching" | "streaming" | "done" | "error";
 export type Status = { kind: StatusKind; label?: string };
@@ -17,6 +19,9 @@ export type Exchange = {
   statuses: Status[];
   error?: string;
   hadImage?: boolean;
+  // kept in memory only (never persisted) so a failed send can be retried
+  // without losing the attached photo
+  image?: string;
 };
 
 // belt-and-suspenders: the prompt forbids markdown, but strip stray markers
@@ -33,17 +38,62 @@ function isRefusal(meta: MetaEvent | null, answer: string): boolean {
     .startsWith("I couldn't find that in the contract");
 }
 
+// native share sheet on phones, copy-to-clipboard everywhere else
+function ShareButton({ exchange }: { exchange: Exchange }) {
+  const [copied, setCopied] = useState(false);
+
+  async function share() {
+    const refs = (exchange.meta?.citations ?? [])
+      .map((c) => `${c.article}, page ${c.page}`)
+      .filter((v, i, a) => a.indexOf(v) === i)
+      .join(" / ");
+    const lines = [`Q: ${exchange.question}`, "", stripMd(exchange.answer)];
+    if (refs) lines.push("", `In the contract: ${refs}`);
+    lines.push("", "Look it up yourself: https://know-your-contract.vercel.app");
+    const text = lines.join("\n");
+
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch {
+        return; // user closed the share sheet; not an error
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // clipboard blocked; nothing useful to do
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={share}
+      className="flex items-center gap-1.5 text-xs font-semibold text-muted transition hover:text-white"
+    >
+      <ShareIcon className="h-3.5 w-3.5" />
+      {copied ? "Copied" : "Share"}
+    </button>
+  );
+}
+
 function ExchangeView({
   exchange,
   live,
   phase,
   onReset,
+  onRetry,
   suppressBanner,
 }: {
   exchange: Exchange;
   live: boolean; // last exchange in the thread
   phase: Phase;
   onReset: () => void;
+  onRetry?: () => void;
   suppressBanner?: boolean;
 }) {
   const refused = isRefusal(exchange.meta, exchange.answer);
@@ -98,7 +148,19 @@ function ExchangeView({
         )}
 
         {failed && (
-          <p className="text-[15px] leading-relaxed">{exchange.error}</p>
+          <div className="space-y-3">
+            <p className="text-[15px] leading-relaxed">{exchange.error}</p>
+            {onRetry && (
+              <button
+                type="button"
+                onClick={onRetry}
+                className="flex items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent-strong transition hover:bg-accent/20 active:scale-[0.98]"
+              >
+                <RefreshIcon className="h-3.5 w-3.5" />
+                Try again
+              </button>
+            )}
+          </div>
         )}
 
         {exchange.answer && !failed && (
@@ -147,7 +209,10 @@ function ExchangeView({
         {settled && (
           <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3">
             {!failed && exchange.meta?.queryId != null ? (
-              <FeedbackButtons queryId={exchange.meta.queryId} />
+              <div className="flex items-center gap-4">
+                <FeedbackButtons queryId={exchange.meta.queryId} />
+                {!refused && exchange.answer && <ShareButton exchange={exchange} />}
+              </div>
             ) : (
               <span />
             )}
@@ -171,11 +236,13 @@ export default function AnswerView({
   thread,
   phase,
   onReset,
+  onRetry,
   caseMode = false,
 }: {
   thread: Exchange[];
   phase: Phase;
   onReset: () => void;
+  onRetry?: () => void;
   caseMode?: boolean;
 }) {
   return (
@@ -188,6 +255,7 @@ export default function AnswerView({
           live={i === thread.length - 1}
           phase={phase}
           onReset={onReset}
+          onRetry={i === thread.length - 1 ? onRetry : undefined}
           suppressBanner={caseMode}
         />
       ))}

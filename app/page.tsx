@@ -140,7 +140,22 @@ export default function Home() {
     });
   }
 
-  async function ask(q: string) {
+  // while the answer streams, keep the newest text on screen, but only when
+  // the reader is already near the bottom so scrolling up to reread is never
+  // fought
+  function followStream() {
+    const el = scrollRef.current;
+    if (!el) return;
+    const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 160;
+    if (nearBottom) {
+      requestAnimationFrame(() => el.scrollTo({ top: el.scrollHeight }));
+    }
+  }
+
+  async function ask(
+    q: string,
+    askOpts?: { isRetry?: boolean; image?: string | null }
+  ) {
     if (busyRef.current) return;
     busyRef.current = true;
     wroteRef.current = false;
@@ -157,8 +172,15 @@ export default function Home() {
     );
 
     if (!threadIdRef.current) threadIdRef.current = crypto.randomUUID();
-    markThreadEntered(threadRef.current.length === 0 && mode !== "case");
-    const imageToSend = mode === "case" ? caseImage : null;
+    markThreadEntered(
+      !askOpts?.isRetry && threadRef.current.length === 0 && mode !== "case"
+    );
+    const imageToSend =
+      askOpts?.image !== undefined
+        ? askOpts.image
+        : mode === "case"
+          ? caseImage
+          : null;
     setCaseImage(null);
     setImageError("");
     const newExchange: Exchange = {
@@ -167,6 +189,7 @@ export default function Home() {
       meta: null,
       statuses: [{ kind: "searching" }],
       hadImage: !!imageToSend,
+      image: imageToSend ?? undefined,
     };
     setThread((prev) => {
       const next = [...prev, newExchange];
@@ -218,6 +241,7 @@ export default function Home() {
           acc += text;
           updateLast({ answer: acc });
           setPhase("streaming");
+          followStream();
         },
         done: () => {
           if (!refusedRef.current) pushStatus({ kind: "done" });
@@ -262,6 +286,18 @@ export default function Home() {
       clearHold();
       busyRef.current = false;
     }
+  }
+
+  // re-ask the question that just failed, keeping any attached photo, without
+  // pushing a second back-gesture history entry
+  function retryLast() {
+    if (busyRef.current) return;
+    const last = threadRef.current[threadRef.current.length - 1];
+    if (!last) return;
+    const next = threadRef.current.slice(0, -1);
+    threadRef.current = next;
+    setThread(next);
+    void ask(last.question, { isRetry: true, image: last.image ?? null });
   }
 
   function reset() {
@@ -533,6 +569,11 @@ export default function Home() {
                   thread={thread}
                   phase={phase === "idle" ? "done" : phase}
                   onReset={reset}
+                  onRetry={
+                    thread[thread.length - 1]?.error === RATE_LIMIT_MSG
+                      ? undefined
+                      : retryLast
+                  }
                   caseMode={mode === "case"}
                 />
               </div>
@@ -592,7 +633,7 @@ export default function Home() {
                 }
                 maxLength={mode === "case" ? 1000 : 300}
                 enterKeyHint="send"
-                className="w-full bg-transparent px-2 pb-3 pt-1 text-[15px] outline-none placeholder:text-muted/70"
+                className="w-full bg-transparent px-2 pb-3 pt-1 text-[16px] outline-none placeholder:text-muted/70"
               />
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
