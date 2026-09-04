@@ -18,22 +18,22 @@ export default function AboutPage() {
               <MarkIcon className="h-4 w-4" />
               <span
                 aria-hidden
-                className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-background bg-emerald-400"
+                className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-background bg-emerald-500"
               />
             </span>
-            <span className="font-display text-[15px] font-semibold tracking-tight text-white">
+            <span className="font-display text-[15px] font-semibold tracking-tight text-foreground">
               Know Your Contract
             </span>
           </Link>
           <Link
             href="/"
-            className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-foreground/90 transition hover:text-white"
+            className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-foreground/90 transition hover:text-foreground"
           >
             Back to questions
           </Link>
         </header>
 
-        <h1 className="rise font-display text-4xl font-bold tracking-tight text-white">
+        <h1 className="rise font-display text-4xl font-bold tracking-tight text-foreground">
           Information
         </h1>
         <AboutTabs />

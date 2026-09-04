@@ -42,10 +42,10 @@ export default function Sidebar({
             <MarkIcon className="h-4 w-4" />
             <span
               aria-hidden
-              className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-background bg-emerald-400"
+              className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-background bg-emerald-500"
             />
           </span>
-          <span className="font-display text-[15px] font-semibold tracking-tight text-white">
+          <span className="font-display text-[15px] font-semibold tracking-tight text-foreground">
             Know Your Contract
           </span>
         </button>
@@ -54,7 +54,7 @@ export default function Sidebar({
             type="button"
             aria-label="Close menu"
             onClick={onClose}
-            className="ml-auto rounded-full p-1.5 text-muted transition hover:text-white"
+            className="ml-auto rounded-full p-1.5 text-muted transition hover:text-foreground"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
               <path d="m6 6 12 12M18 6 6 18" />
@@ -67,7 +67,7 @@ export default function Sidebar({
         <button
           type="button"
           onClick={onNew}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3 text-sm font-semibold text-white transition hover:bg-accent-strong active:scale-[0.99]"
+          className="flex w-full items-center justify-center gap-2 btn-primary rounded-full py-3 text-sm font-semibold text-white transition active:scale-[0.99]"
         >
           <PlusIcon className="h-4 w-4" />
           New question
@@ -82,7 +82,7 @@ export default function Sidebar({
           <button
             type="button"
             onClick={onClear}
-            className="flex items-center gap-1 text-[11px] font-medium text-muted transition hover:text-white"
+            className="flex items-center gap-1 text-[11px] font-medium text-muted transition hover:text-foreground"
           >
             <TrashIcon className="h-3 w-3" />
             Clear all
@@ -104,7 +104,7 @@ export default function Sidebar({
               onClick={() => onSelect(h)}
               className={`flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left text-[13px] leading-snug transition ${
                 activeId === h.id
-                  ? "bg-surface-2 text-white"
+                  ? "bg-surface-2 text-foreground"
                   : "text-foreground/80 hover:bg-surface-2/60"
               }`}
             >
@@ -127,14 +127,14 @@ export default function Sidebar({
       <div className="space-y-0.5 border-t border-line px-3 py-3">
         <Link
           href="/about"
-          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-foreground/80 transition hover:bg-surface-2/60 hover:text-white"
+          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-foreground/80 transition hover:bg-surface-2/60 hover:text-foreground"
         >
           <InfoIcon className="h-4 w-4 text-muted" />
           About this tool
         </Link>
         <Link
           href="/about#disclaimer"
-          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-foreground/80 transition hover:bg-surface-2/60 hover:text-white"
+          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-foreground/80 transition hover:bg-surface-2/60 hover:text-foreground"
         >
           <ShieldIcon className="h-4 w-4 text-muted" />
           Disclaimer
@@ -143,7 +143,7 @@ export default function Sidebar({
           href="https://kfwykfwhykltcdmkjeef.supabase.co/storage/v1/object/public/docs/contract-2021-2024.pdf"
           target="_blank"
           rel="noopener"
-          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-foreground/80 transition hover:bg-surface-2/60 hover:text-white"
+          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-foreground/80 transition hover:bg-surface-2/60 hover:text-foreground"
         >
           <FileTextIcon className="h-4 w-4 text-muted" />
           Read the full contract (PDF)

@@ -35,7 +35,7 @@ export default function FeedbackButtons({ queryId }: { queryId: number }) {
         type="button"
         onClick={() => vote(true)}
         aria-label="Yes, this helped"
-        className="rounded-lg p-2 transition hover:bg-surface-2 hover:text-white active:scale-90"
+        className="rounded-lg p-2 transition hover:bg-surface-2 hover:text-foreground active:scale-90"
       >
         <ThumbUpIcon className="h-4 w-4" />
       </button>
@@ -43,7 +43,7 @@ export default function FeedbackButtons({ queryId }: { queryId: number }) {
         type="button"
         onClick={() => vote(false)}
         aria-label="No, this didn't help"
-        className="rounded-lg p-2 transition hover:bg-surface-2 hover:text-white active:scale-90"
+        className="rounded-lg p-2 transition hover:bg-surface-2 hover:text-foreground active:scale-90"
       >
         <ThumbDownIcon className="h-4 w-4" />
       </button>

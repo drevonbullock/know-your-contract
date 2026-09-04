@@ -45,7 +45,7 @@ export default function AboutTabs() {
       className={`flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${
         tab === value
           ? "bg-accent text-white"
-          : "border border-line bg-surface text-foreground/80 hover:text-white"
+          : "border border-line bg-surface text-foreground/80 hover:text-foreground"
       }`}
     >
       {icon}
@@ -95,7 +95,7 @@ export default function AboutTabs() {
           </AgentCard>
           <AgentCard>
             <div className="space-y-3 text-[15px] leading-relaxed text-foreground/90">
-              <p className="font-semibold text-white">What can I ask about?</p>
+              <p className="font-semibold text-foreground">What can I ask about?</p>
               <p className="text-[13.5px] text-muted">
                 Answers come from the printed contract booklet. The book
                 covers:
@@ -163,14 +163,14 @@ export default function AboutTabs() {
           href="https://kfwykfwhykltcdmkjeef.supabase.co/storage/v1/object/public/docs/contract-2021-2024.pdf"
           target="_blank"
           rel="noopener"
-          className="flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-foreground/90 transition hover:text-white"
+          className="flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-foreground/90 transition hover:text-foreground"
         >
           <FileTextIcon className="h-4 w-4" />
           Read the full contract (PDF)
         </a>
         <Link
           href="/"
-          className="rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent-strong active:scale-[0.99]"
+          className="btn-primary rounded-full px-5 py-3 text-sm font-semibold text-white transition active:scale-[0.99]"
         >
           Ask a question
         </Link>

@@ -73,7 +73,7 @@ function ShareButton({ exchange }: { exchange: Exchange }) {
     <button
       type="button"
       onClick={share}
-      className="flex items-center gap-1.5 text-xs font-semibold text-muted transition hover:text-white"
+      className="flex items-center gap-1.5 text-xs font-semibold text-muted transition hover:text-foreground"
     >
       <ShareIcon className="h-3.5 w-3.5" />
       {copied ? "Copied" : "Share"}

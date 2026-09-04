@@ -4,8 +4,8 @@
   "description": "This AI helps you find what your contract says. Your delegate helps you act on it.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0c",
-  "theme_color": "#0a0a0c",
+  "background_color": "#eef3fc",
+  "theme_color": "#eef3fc",
   "icons": [
     {
       "src": "https://kfwykfwhykltcdmkjeef.supabase.co/storage/v1/object/public/docs/icon-192.png",

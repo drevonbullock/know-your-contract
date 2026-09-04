@@ -385,7 +385,7 @@ export default function Home() {
   return (
     <div className="flex h-dvh overflow-hidden">
       {/* desktop sidebar */}
-      <aside className="hidden w-[290px] shrink-0 border-r border-line bg-surface/60 backdrop-blur-sm md:block">
+      <aside className="hidden w-[290px] shrink-0 border-r border-line bg-surface md:block">
         {sidebar}
       </aside>
 
@@ -398,7 +398,7 @@ export default function Home() {
         aria-hidden={!drawerOpen}
       >
         <div
-          className={`absolute inset-0 bg-black/60 transition-opacity duration-200 ${
+          className={`absolute inset-0 bg-slate-900/40 transition-opacity duration-200 ${
             drawerOpen ? "opacity-100" : "opacity-0"
           }`}
           onClick={() => setDrawerOpen(false)}
@@ -420,7 +420,7 @@ export default function Home() {
               type="button"
               aria-label="Back to all questions"
               onClick={reset}
-              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-foreground/90 transition hover:text-white"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-foreground/90 transition hover:text-foreground"
             >
               <ArrowLeftIcon className="h-4.5 w-4.5" />
             </button>
@@ -429,7 +429,7 @@ export default function Home() {
               type="button"
               aria-label="Open your questions"
               onClick={() => setDrawerOpen(true)}
-              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-muted transition hover:text-white"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-muted transition hover:text-foreground"
             >
               <HistoryIcon className="h-4.5 w-4.5" />
             </button>
@@ -444,10 +444,10 @@ export default function Home() {
               <MarkIcon className="h-3.5 w-3.5" />
               <span
                 aria-hidden
-                className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border-2 border-background bg-emerald-400"
+                className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border-2 border-background bg-emerald-500"
               />
             </span>
-            <span className="font-display text-[15px] font-semibold text-white">
+            <span className="font-display text-[15px] font-semibold text-foreground">
               Know Your Contract
             </span>
           </button>
@@ -456,7 +456,7 @@ export default function Home() {
               type="button"
               aria-label="Open your questions"
               onClick={() => setDrawerOpen(true)}
-              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-muted transition hover:text-white"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-muted transition hover:text-foreground"
             >
               <HistoryIcon className="h-4.5 w-4.5" />
             </button>
@@ -464,7 +464,7 @@ export default function Home() {
             <Link
               href="/about"
               aria-label="About this tool"
-              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-muted transition hover:text-white"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-muted transition hover:text-foreground"
             >
               <InfoIcon className="h-4.5 w-4.5" />
             </Link>
@@ -476,10 +476,10 @@ export default function Home() {
           <div className="mx-auto w-full max-w-[860px] px-5 pb-8 pt-4 sm:px-8 md:pt-12">
             {!inThread && mode === "case" ? (
               <div>
-                <h1 className="rise mx-auto max-w-[700px] text-center font-display text-[38px] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl">
+                <h1 className="rise mx-auto max-w-[700px] text-center font-display text-[38px] font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl">
                   Case prep
                 </h1>
-                <p className="rise rise-1 mx-auto mt-4 max-w-[560px] text-center text-[16px] font-medium leading-snug text-white">
+                <p className="rise rise-1 mx-auto mt-4 max-w-[560px] text-center text-[16px] font-medium leading-snug text-foreground">
                   Tell it what happened. It finds every contract rule that
                   touches your case, deadlines first, so you can bring it all
                   to your delegate.
@@ -514,10 +514,10 @@ export default function Home() {
               </div>
             ) : !inThread ? (
               <div>
-                <h1 className="rise mx-auto max-w-[700px] text-center font-display text-[44px] font-bold leading-[1.03] tracking-tight text-white sm:text-6xl">
+                <h1 className="rise mx-auto max-w-[700px] text-center font-display text-[44px] font-bold leading-[1.03] tracking-tight text-foreground sm:text-6xl">
                   Know Your Contract
                 </h1>
-                <p className="rise rise-1 mx-auto mt-4 max-w-[560px] text-center text-[17px] font-medium leading-snug text-white sm:text-lg">
+                <p className="rise rise-1 mx-auto mt-4 max-w-[560px] text-center text-[17px] font-medium leading-snug text-foreground sm:text-lg">
                   This AI helps you find what your contract says. Your delegate
                   helps you act on it.
                 </p>
@@ -527,7 +527,7 @@ export default function Home() {
                     setMode("case");
                     markThreadEntered(true);
                   }}
-                  className="rise rise-2 mx-auto mt-7 flex w-full max-w-[640px] items-center gap-3 rounded-2xl border border-danger-line bg-danger-bg px-5 py-4 text-left transition hover:brightness-125 active:scale-[0.99]"
+                  className="rise rise-2 mx-auto mt-7 flex w-full max-w-[640px] items-center gap-3 rounded-2xl border border-danger-line bg-danger-bg px-5 py-4 text-left transition hover:brightness-95 active:scale-[0.99]"
                 >
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-danger-fg/15 text-danger-fg">
                     <BriefcaseIcon className="h-5 w-5" />
@@ -587,7 +587,7 @@ export default function Home() {
           <div className="mx-auto w-full max-w-[760px] px-5 pb-4 sm:px-8">
             <form
               onSubmit={submit}
-              className="rounded-[26px] border border-line bg-surface p-3 shadow-[0_18px_44px_-18px_rgba(0,0,0,0.8)]"
+              className="rounded-[26px] border border-line bg-surface p-3 shadow-[var(--shadow-lg)]"
             >
               {mode === "case" && caseImage && (
                 <div className="mb-2 flex items-center gap-2.5 px-2">
@@ -604,7 +604,7 @@ export default function Home() {
                     type="button"
                     aria-label="Remove photo"
                     onClick={() => setCaseImage(null)}
-                    className="ml-auto rounded-full p-1.5 text-muted transition hover:text-white"
+                    className="ml-auto rounded-full p-1.5 text-muted transition hover:text-foreground"
                   >
                     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
                       <path d="m6 6 12 12M18 6 6 18" />
@@ -640,7 +640,7 @@ export default function Home() {
                   <Link
                     href="/about"
                     aria-label="About this tool"
-                    className="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition hover:text-white"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition hover:text-foreground"
                   >
                     <InfoIcon className="h-4 w-4" />
                   </Link>
@@ -650,7 +650,7 @@ export default function Home() {
                         type="button"
                         onClick={() => fileRef.current?.click()}
                         aria-label="Add a photo of your write-up"
-                        className="grid h-10 w-10 place-items-center rounded-full border border-banner-line text-banner-fg transition hover:brightness-125"
+                        className="grid h-10 w-10 place-items-center rounded-full border border-banner-line text-banner-fg transition hover:brightness-95"
                       >
                         <CameraIcon className="h-4 w-4" />
                       </button>
@@ -668,7 +668,7 @@ export default function Home() {
                   type="submit"
                   disabled={input.trim().length < 2 || busy}
                   aria-label="Send"
-                  className="grid h-11 w-11 place-items-center rounded-full bg-accent text-white transition hover:bg-accent-strong active:scale-95 disabled:opacity-40"
+                  className="grid h-11 w-11 place-items-center btn-primary rounded-full text-white transition active:scale-95 disabled:opacity-40"
                 >
                   <svg
                     viewBox="0 0 24 24"

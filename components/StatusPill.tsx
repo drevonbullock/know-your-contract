@@ -12,7 +12,7 @@ const STYLE: Record<
   { rgb: string; label: string; icon: React.ReactNode }
 > = {
   searching: {
-    rgb: "45 212 191",
+    rgb: "13 148 136",
     label: "Searching the contract",
     icon: (
       <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor">
@@ -22,7 +22,7 @@ const STYLE: Record<
     ),
   },
   hold: {
-    rgb: "96 165 250",
+    rgb: "37 99 235",
     label: "Hold on…",
     icon: (
       <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor">
@@ -31,7 +31,7 @@ const STYLE: Record<
     ),
   },
   review: {
-    rgb: "234 179 8",
+    rgb: "180 83 9",
     label: "In review",
     icon: (
       <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
@@ -41,7 +41,7 @@ const STYLE: Record<
     ),
   },
   writing: {
-    rgb: "167 139 250",
+    rgb: "124 58 237",
     label: "Writing it up",
     icon: (
       <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -50,7 +50,7 @@ const STYLE: Record<
     ),
   },
   done: {
-    rgb: "52 211 153",
+    rgb: "5 150 105",
     label: "Done",
     icon: (
       <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -59,7 +59,7 @@ const STYLE: Record<
     ),
   },
   refused: {
-    rgb: "244 114 182",
+    rgb: "219 39 119",
     label: "Not in the contract",
     icon: (
       <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
@@ -68,7 +68,7 @@ const STYLE: Record<
     ),
   },
   blocked: {
-    rgb: "248 113 113",
+    rgb: "220 38 38",
     label: "Blocked",
     icon: (
       <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">

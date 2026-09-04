@@ -44,7 +44,7 @@ export default function QuestionChips({
           type="button"
           disabled={disabled}
           onClick={() => onAsk(chip.question)}
-          className="min-h-[76px] rounded-2xl border border-line bg-surface p-4 text-left text-[13.5px] font-medium leading-snug text-foreground/90 transition hover:border-accent/50 hover:bg-surface-2 active:scale-[0.98] disabled:opacity-50 sm:text-sm"
+          className="min-h-[76px] rounded-2xl border border-line bg-surface p-4 text-left text-[13.5px] font-medium leading-snug text-foreground/90 shadow-[var(--shadow-sm)] transition hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[var(--shadow-md)] active:scale-[0.98] disabled:opacity-50 sm:text-sm"
         >
           {chip.label}
         </button>

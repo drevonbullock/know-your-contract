@@ -4,7 +4,7 @@ import { ChevronIcon } from "@/components/icons";
 
 export default function SourceBlock({ source }: { source: Source }) {
   return (
-    <details className="rounded-2xl border border-line bg-surface-2">
+    <details className="rounded-2xl border border-line bg-surface-2 shadow-[var(--shadow-sm)]">
       <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 text-[13px] font-semibold text-foreground/90">
         <span aria-hidden className="disclosure-arrow text-muted">
           <ChevronIcon className="h-3 w-3" />
